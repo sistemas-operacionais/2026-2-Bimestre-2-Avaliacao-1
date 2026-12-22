@@ -192,3 +192,25 @@ A dupla deve entregar um registro breve contendo:
 6. Uma declaração sobre o uso de IA, conforme as orientações da disciplina.
 
 **Critérios de sucesso:** testes reproduzíveis; correção nos casos especificados; explicação compreensível; consideração de casos de borda, privacidade e desempenho; e capacidade de justificar quando a regex é ou não apropriada. O objetivo não é obter a regex mais curta, mas demonstrar um processo de verificação responsável.
+
+
+---
+
+## Implementação da atividade
+
+A resolução prática foi organizada em arquivos separados:
+
+- [Relato completo da atividade](relato.md): requisitos, prompts, hipótese inicial, contraexemplos, refinamento, explicação e conclusão.
+- [Implementação em Python](src/regex_chamados.py): função `extrair_chamados()` e padrão com `re.VERBOSE`.
+- [Testes automatizados](tests/test_regex_chamados.py): casos positivos, negativos e casos de borda.
+
+### Como executar
+
+Na raiz do repositório, execute:
+
+```bash
+python src/regex_chamados.py
+python -m unittest discover -s tests -v
+```
+
+A implementação usa `[0-9]{4}` para restringir os dígitos a ASCII e lookarounds para impedir correspondências parciais junto a letras ou números.
