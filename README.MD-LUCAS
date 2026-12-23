@@ -1,0 +1,104 @@
+Avaliação Formativa – Engenharia de Prompts e Expressões Regulares (Regex) em Python
+
+Disciplina: Sistemas Operacionais
+Aluno: Lucas Natanael
+Atividade: Engenharia de Prompts e Expressões Regulares
+
+1. Requisito em linguagem natural e exemplos
+
+O objetivo da atividade é identificar códigos de chamados que seguem o padrão "CH-" seguido de exatamente quatro algarismos numéricos.
+
+A expressão deve encontrar os códigos mesmo quando estiverem dentro de frases ou acompanhados de pontuação, mas não deve aceitar códigos incompletos, com caracteres adicionais ou que façam parte de outros identificadores.
+
+Exemplos positivos:
+
+- "CH-2048"
+- "(CH-0007)"
+- "O chamado CH-1234 foi registrado."
+
+Exemplos negativos:
+
+- "XCH-2048" – possui uma letra antes do código.
+- "CH-20480" – possui cinco algarismos.
+- "CH-20A8" – possui uma letra no lugar de um algarismo.
+- "CH_2048" – utiliza um separador incorreto.
+
+2. Prompt inicial e primeira regex sugerida
+
+Prompt inicial utilizado:
+
+"Crie uma expressão regular em Python para encontrar códigos no formato CH- seguido de exatamente quatro dígitos. Os códigos podem aparecer dentro de frases e junto de pontuação. Não aceite códigos precedidos ou seguidos por letras ou números, nem sequências com dígitos a mais."
+
+Primeira expressão regular:
+
+PADRAO_INICIAL = re.compile(r'(?<![A-Za-z0-9])CH-[0-9]{4}(?![A-Za-z0-9])')
+
+Essa expressão utiliza verificações antes e depois do código para impedir que letras e números sejam considerados parte do identificador. Entretanto, durante os testes, foi identificada uma limitação.
+
+3. Testes executados e contraexemplo
+
+Foram realizados testes com exemplos válidos e inválidos para verificar o comportamento da primeira expressão regular.
+
+Entre os casos testados estão:
+
+- Códigos isolados.
+- Códigos entre parênteses.
+- Códigos dentro de frases.
+- Sequências com cinco algarismos.
+- Códigos com letras no lugar de números.
+- Códigos próximos de letras acentuadas.
+
+Contraexemplo identificado:
+
+éCH-2048
+
+A primeira expressão regular aceitava esse trecho porque considerava apenas letras de A até Z, sem contemplar letras acentuadas. Dessa forma, o caractere "é" não era reconhecido como uma letra pela verificação inicial.
+
+Esse resultado demonstrou a necessidade de melhorar a expressão.
+
+4. Diagnóstico e prompt de refinamento
+
+O diagnóstico mostrou que a primeira regex possuía uma limitação na identificação de caracteres alfanuméricos, principalmente letras acentuadas e sublinhados.
+
+Para corrigir esse problema, foi utilizada a classe "\w", que contempla caracteres alfanuméricos Unicode e o sublinhado em Python.
+
+Prompt de refinamento:
+
+"Revise a expressão regular inicial para que ela também rejeite códigos colados a letras acentuadas e a sublinhados, mantendo a exigência de exatamente quatro dígitos. Explique as mudanças e apresente testes para os casos de borda."
+
+5. Versão final, explicação e limitação
+
+Expressão regular final:
+
+PADRAO_FINAL = re.compile(r'(?<!\w)CH-[0-9]{4}(?!\w)')
+
+Explicação:
+
+- "(?<!\w)" verifica se não existe um caractere de palavra imediatamente antes do código.
+- "CH-" representa o prefixo obrigatório.
+- "[0-9]{4}" exige exatamente quatro algarismos numéricos.
+- "(?!\w)" verifica se não existe outro caractere de palavra imediatamente depois do código.
+
+Com essa alteração, a expressão consegue rejeitar casos como "éCH-2048", "CH-2048" e "CH-2048".
+
+A versão final foi executada no Google Colab e todos os testes previstos passaram.
+
+Limitação:
+
+A expressão regular identifica apenas o formato textual do código. Ela não verifica se o chamado realmente existe ou está cadastrado em um sistema. Para isso, seria necessário consultar uma base de dados ou outro mecanismo de validação.
+
+6. Declaração sobre o uso de inteligência artificial
+
+Foi utilizada uma ferramenta de inteligência artificial como apoio na elaboração da primeira expressão regular, na criação de exemplos de teste, na identificação de possíveis falhas e no refinamento da solução.
+
+As sugestões foram analisadas e verificadas por meio da execução dos códigos em Python no Google Colab. A inteligência artificial foi utilizada como ferramenta de apoio ao aprendizado, não substituindo os testes e a análise dos resultados.
+
+7. Considerações sobre correção, privacidade e desempenho
+
+A correção foi verificada por meio de testes reproduzíveis, incluindo exemplos positivos, negativos e casos de borda.
+
+Em relação à privacidade, recomenda-se utilizar dados fictícios ou anonimizados nos testes, evitando a exposição de informações pessoais presentes em chamados reais.
+
+Quanto ao desempenho, a expressão utiliza verificações simples e locais, sendo adequada para identificar esse padrão em textos. Para grandes volumes de dados, recomenda-se compilar a expressão uma única vez e avaliar seu desempenho com entradas representativas.
+
+Conclui-se que a expressão regular é apropriada para identificar códigos com formato bem definido, mas não substitui validações adicionais relacionadas à existência dos chamados ou às regras de negócio do sistema
